@@ -26,35 +26,77 @@ export function Centres({ maps = false, inline = false, book }) {
               className={maps ? "mapped" : "place"}
               key={b.id}
             >
-              <a href={inline ? "#" + b.id : "/#" + b.id}>
-                <div className="frame">
-                  <img
-                    loading="lazy"
-                    src={b.image}
-                    alt={"Illustrative spa interior · " + b.area}
-                  />
-                </div>
-                <h3>
-                  {b.area} <span>↗</span>
-                </h3>
-              </a>
-              <div className="sub">{b.name}</div>
-              <p>
-                <a href={"tel:+91" + b.phone}>+91 {b.phone}</a>
-              </p>
-              {inline && (
+              {inline ? (
                 <>
+                  <div className="room">
+                    <img
+                      src={b.image}
+                      alt={"Illustrative interior · " + b.area}
+                      loading="lazy"
+                    />
+                    <span>{b.city}</span>
+                  </div>
+                  <div className="address">
+                    <h3>{b.area}</h3>
+                    <div className="sub">{b.name}</div>
+                    <p>
+                      {b.menu
+                        ? "From ₹999 · 60 min · Shower available"
+                        : "Contact the team for prices and availability."}
+                    </p>
+                    <div className="actionsRow">
+                      <button className="btn" onClick={() => book(b.id)}>
+                        Book a visit ↗
+                      </button>
+                      <a
+                        href={
+                          b.menu
+                            ? "#treatments"
+                            : "https://wa.me/91" +
+                              b.phone +
+                              "?text=" +
+                              encodeURIComponent(
+                                "Hi " +
+                                  b.name +
+                                  ", please share your massage menu, durations and rates for " +
+                                  b.area +
+                                  ".",
+                              )
+                        }
+                      >
+                        {b.menu ? "View prices" : "Ask for rates"} →
+                      </a>
+                    </div>
+                    <a className="number" href={"tel:+91" + b.phone}>
+                      Call +91 {b.phone.slice(0, 5)} {b.phone.slice(5)}
+                    </a>
+                    <details className="mapPanel">
+                      <summary>Area map & directions</summary>
+                      <AreaMap b={b} />
+                    </details>
+                  </div>
+                </>
+              ) : (
+                <>
+                  <a href={"/#" + b.id}>
+                    <div className="frame">
+                      <img
+                        loading="lazy"
+                        src={b.image}
+                        alt={"Illustrative interior · " + b.area}
+                      />
+                    </div>
+                    <h3>
+                      {b.area} <span>↗</span>
+                    </h3>
+                  </a>
+                  <div className="sub">{b.name}</div>
                   <p>
-                    {b.menu
-                      ? "60 minutes from ₹999 · Male therapists only · Shower available"
-                      : "Ask the centre for its current menu, prices and session lengths."}
+                    <a href={"tel:+91" + b.phone}>+91 {b.phone}</a>
                   </p>
-                  <button className="btn" onClick={() => book(b.id)}>
-                    Book {b.area} →
-                  </button>
                 </>
               )}
-              {maps && <AreaMap b={b} />}
+              {maps && !inline && <AreaMap b={b} />}
             </article>
           ))}
       </div>

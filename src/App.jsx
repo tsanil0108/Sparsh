@@ -170,18 +170,19 @@ export default function App({ route }) {
                     {part === "clients" ? (
                       <>
                         <h2>
-                          Your first <i>visit</i>
+                          How was <i>your visit?</i>
                         </h2>
                         <p>
-                          Choose your centre and request a time. Wait for a
-                          reply confirming the total and location before you
-                          travel.
+                          Was the room comfortable? Did the pressure feel right?
+                          Tell your centre what to keep and what you’d like
+                          changed next time.
                         </p>
                         <p>
-                          Already visited? Tell us what worked and what we could
-                          improve. Your feedback goes privately to our team.
+                          Your comments and rating go privately to the team.
                         </p>
-                        <a href="/#faq">Read FAQs →</a>
+                        <a href="/#contact">
+                          Need a reply about a booking? Contact us →
+                        </a>
                         <img
                           className="guestPhoto"
                           loading="lazy"

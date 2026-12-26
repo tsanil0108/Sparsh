@@ -9,7 +9,9 @@ export default function Request({
   const booking = kind === "booking";
   const [id, setId] = useState(initial),
     [service, pick] = useState(choice),
-    [extras, set] = useState(addon ? [addon] : []),
+    [extras, set] = useState(
+      Array.isArray(addon) ? addon : addon ? [addon] : [],
+    ),
     [status, report] = useState("");
   const b = branches.find((x) => x.id === id);
   async function send(e) {
@@ -21,6 +23,12 @@ export default function Request({
       service,
       extras,
     };
+    if (kind === "feedback") {
+      const { rating, session, note } = data;
+      data.note = [session, rating && rating + " / 5", note]
+        .filter(Boolean)
+        .join("\n");
+    }
     report("Sending…");
     try {
       const r = await fetch("/api/request", {
@@ -125,10 +133,41 @@ export default function Request({
           />
         </label>
       </div>
+      {kind === "feedback" && (
+        <>
+          <label>
+            Treatment
+            <select name="session">
+              <option value="">Select if applicable</option>
+              {treatments.map((t) => (
+                <option key={t.id}>{t.name}</option>
+              ))}
+            </select>
+          </label>
+          <fieldset className="score">
+            <legend>How was your visit? (optional)</legend>
+            {[1, 2, 3, 4, 5].map((n) => (
+              <label key={n}>
+                <input type="radio" name="rating" value={n} />
+                <span>{n} ★</span>
+              </label>
+            ))}
+          </fieldset>
+        </>
+      )}
       {!booking && (
         <label>
           Message
-          <textarea name="note" required maxLength="600" />
+          <textarea
+            name="note"
+            required
+            maxLength={kind === "feedback" ? 540 : 600}
+            placeholder={
+              kind === "feedback"
+                ? "Tell us about the welcome, pressure or comfort of your session."
+                : "How can we help?"
+            }
+          />
         </label>
       )}
       <input hidden name="website" autoComplete="off" />
