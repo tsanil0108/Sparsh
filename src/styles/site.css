@@ -152,19 +152,10 @@ dialog[open] {
   margin: 0 0 30px;
 }
 .tag {
-  display: flex;
-  align-items: center;
-  gap: 14px;
   text-transform: uppercase;
   letter-spacing: 0.21em;
   font: bold 12px Arial;
   color: #80592d;
-}
-.tag:before {
-  content: "";
-  width: 42px;
-  height: 1px;
-  background: currentColor;
 }
 h1,
 h2,
