@@ -21,14 +21,20 @@ export function Centres({ maps = false }) {
         {branches
           .filter((b) => city === "All" || b.city === city)
           .map((b) => (
-            <article key={b.id}>
+            <article className={maps ? "mapped" : "place"} key={b.id}>
               <a href={"/" + b.id + "/"}>
                 <div className="frame">
-                  <img loading="lazy" src={b.image} alt={b.name} />
+                  <img
+                    loading="lazy"
+                    src={b.image}
+                    alt={"Illustrative spa interior · " + b.area}
+                  />
                 </div>
-                <h3>{b.area} ↗</h3>
+                <h3>
+                  {b.area} <span>↗</span>
+                </h3>
               </a>
-              {b.name}
+              <div className="sub">{b.name}</div>
               <p>
                 <a href={"tel:+91" + b.phone}>+91 {b.phone}</a>
               </p>

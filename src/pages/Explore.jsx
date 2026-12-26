@@ -1,45 +1,61 @@
 import React, { useState } from "react";
 import { treatments, faq, branches } from "../data/catalog.js";
 export function Menu({ book }) {
+  const [index, select] = useState(0);
+  const active = treatments[index];
   return (
     <section className="sand">
-      <div className="tag">Dombivli West rates</div>
+      <div className="tag">Dombivli West menu</div>
       <h2>
         Massage & <i>add-ons</i>
       </h2>
-      <div className="grid">
-        {treatments.map((t, i) => (
-          <article key={t.id}>
-            <div className="frame">
-              <img
-                src={"/images/" + t.id + ".webp"}
-                alt={t.name}
-                loading="lazy"
-              />
+      <div className="rituals">
+        <div className="feature">
+          <img
+            key={active.id}
+            src={"/images/" + active.id + ".webp"}
+            alt={active.name}
+            loading="lazy"
+          />
+        </div>
+        <div>
+          {treatments.map((t, i) => (
+            <div key={t.id} className="ritual">
+              <button
+                className="pick"
+                aria-expanded={index === i}
+                onClick={() => select(i)}
+              >
+                {t.name}
+                <span>
+                  {t.time} min · ₹{t.price.toLocaleString("en-IN")}
+                </span>
+                <span>{index === i ? "−" : "+"}</span>
+              </button>
+              {index === i && (
+                <div className="description">
+                  <p>{t.copy}</p>
+                  <button
+                    className="btn"
+                    onClick={() =>
+                      book(
+                        "dombivli-west",
+                        i < 2 ? t.id : "help",
+                        i >= 2 ? t.id : null,
+                      )
+                    }
+                  >
+                    {i < 2 ? "Choose massage" : "Include add-on"} →
+                  </button>
+                </div>
+              )}
             </div>
-            <h3>{t.name}</h3>
-            <strong>
-              {t.time} min · ₹{t.price.toLocaleString("en-IN")}
-            </strong>
-            <p>{t.copy}</p>
-            <button
-              onClick={() =>
-                book(
-                  "dombivli-west",
-                  i < 2 ? t.id : "help",
-                  i >= 2 ? t.id : null,
-                )
-              }
-            >
-              {i < 2 ? "Choose massage" : "Add to visit"} →
-            </button>
-          </article>
-        ))}
+          ))}
+          <p>
+            Visiting another centre? <a href="/contact/">Ask for local rates</a>
+          </p>
+        </div>
       </div>
-      <p>
-        For other locations,{" "}
-        <a href="/contact/">check availability and rates</a> with your centre.
-      </p>
     </section>
   );
 }
@@ -47,7 +63,22 @@ export function Finder({ book, id }) {
   const [selected, set] = useState(null);
   return (
     <section className="two dark">
-      <img src="/images/oil.webp" loading="lazy" alt="Massage oil" />
+      <img
+        key={selected}
+        src={
+          selected === 1
+            ? "/images/t1.webp"
+            : selected === 0
+              ? "/images/oil.webp"
+              : "/images/b3.webp"
+        }
+        loading="lazy"
+        alt={
+          selected === null
+            ? "Illustrative treatment room"
+            : treatments[selected].name
+        }
+      />
       <div>
         <div className="tag">Treatment finder</div>
         <h2>
@@ -113,6 +144,7 @@ export function Gallery() {
       </div>
       <img
         className="gallery"
+        key={i}
         src={branches[i].image}
         alt={branches[i].name + " illustration"}
       />

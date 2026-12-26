@@ -1,5 +1,12 @@
 import React, { useState, useRef } from "react";
-import { ArrowLeft, ArrowRight, MapPin } from "lucide-react";
+import {
+  Play,
+  Pause,
+  ArrowDown,
+  ArrowLeft,
+  ArrowRight,
+  MapPin,
+} from "lucide-react";
 const slides = [
   [
     "hero",
@@ -23,8 +30,26 @@ const slides = [
 export default function Hero({ book }) {
   const [i, set] = useState(0),
     start = useRef(0);
+  const [paused, pause] = useState(false);
+  React.useEffect(() => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+    if (reduce.matches) pause(true);
+    const id = setInterval(() => {
+      if (
+        !paused &&
+        !document.hidden &&
+        scrollY < 120 &&
+        !document.querySelector("dialog[open],nav.open,.intro:focus-within")
+      )
+        set((n) => (n + 1) % 3);
+    }, 8500);
+    return () => clearInterval(id);
+  }, [paused]);
   const [pic, title, accent, copy] = slides[i];
-  const move = (n) => set((i + n + 3) % 3);
+  const move = (n) => {
+    pause(true);
+    set((i + n + 3) % 3);
+  };
   return (
     <div
       className="hero"
@@ -41,7 +66,7 @@ export default function Hero({ book }) {
         alt=""
         fetchPriority="high"
       />
-      <div className="intro" key={title}>
+      <div aria-live={paused ? "polite" : "off"} className="intro" key={title}>
         <div className="tag">Men’s massage & wellness</div>
         <h1>
           {title}
@@ -60,7 +85,7 @@ export default function Hero({ book }) {
               )
             }
           >
-            Book a visit
+            Book appointment <ArrowRight size={17} />
           </button>
           <a className="outline" href="#centres">
             <MapPin size={17} />
@@ -74,7 +99,17 @@ export default function Hero({ book }) {
           <b style={{ width: ((i + 1) * 100) / 3 + "%" }} />
         </span>
         03
-        <div />
+        <a href="#centres" className="discover">
+          <ArrowDown size={16} /> Scroll to explore
+        </a>
+        <button
+          aria-label={paused ? "Play slides" : "Pause slides"}
+          onClick={() => {
+            pause(!paused);
+          }}
+        >
+          {paused ? <Play size={16} /> : <Pause size={16} />}
+        </button>
         <button aria-label="Previous slide" onClick={() => move(-1)}>
           <ArrowLeft />
         </button>

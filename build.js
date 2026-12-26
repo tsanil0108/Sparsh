@@ -11,7 +11,12 @@ const origin =
 const base = origin ? new URL(origin).origin : "";
 fs.rmSync("dist", { recursive: true, force: true });
 fs.cpSync("public", "dist", { recursive: true });
-fs.copyFileSync("src/styles/site.css", "dist/site.css");
+fs.writeFileSync(
+  "dist/site.css",
+  ["site", "editorial", "studio"]
+    .map((name) => fs.readFileSync("src/styles/" + name + ".css", "utf8"))
+    .join("\n"),
+);
 await build({
   entryPoints: ["src/main.jsx"],
   bundle: true,

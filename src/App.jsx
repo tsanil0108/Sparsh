@@ -1,6 +1,8 @@
 import React, { useState, useRef } from "react";
 import { Menu as Bars, X } from "lucide-react";
 import { branches, pages } from "./data/catalog.js";
+import { Navigation, Cover, Journey, Story } from "./components/Studio.jsx";
+import Footer from "./components/Footer.jsx";
 import Request from "./components/Request.jsx";
 import Hero from "./components/Hero.jsx";
 import { Centres, AreaMap } from "./pages/Centres.jsx";
@@ -34,14 +36,15 @@ export default function App({ route }) {
     ));
   const visit = (
     <button className="btn" onClick={() => book()}>
-      Book appointment
+      Book a visit ↗
     </button>
   );
   return (
     <>
+      <div id="top" />
       <header className={route ? "solid" : ""}>
         {logo}
-        <nav className={open ? "open" : ""}>{links.slice(0, 6)}</nav>
+        <Navigation links={links} open={open} toggle={toggle} />
         {visit}
         <button
           className="bars"
@@ -52,25 +55,24 @@ export default function App({ route }) {
           {open ? <X /> : <Bars />}
         </button>
       </header>
-      <main>
+      <main className={route || "home"}>
         {!route ? (
           <>
             <Hero book={book} />
+            <Story />
             <Centres />
             <Menu book={book} />
             <Finder book={book} />
             <Questions />
           </>
         ) : (
-          <div className="banner">
-            <div className="tag">{b?.name || "Sparsh wellness"}</div>
-            <h1>{pages[route]}</h1>
-          </div>
+          <Cover route={route} b={b} />
         )}
         {b && (
           <>
-            <section className="two">
+            <section className="two branchIntro">
               <div>
+                <div className="tag">Visit the centre</div>
                 <h2>
                   Men’s massage in <i>{b.area}</i>
                 </h2>
@@ -116,6 +118,7 @@ export default function App({ route }) {
                 {visit}
               </div>
             </section>
+            <Journey />
             <Gallery />
           </>
         )}
@@ -125,7 +128,13 @@ export default function App({ route }) {
             <Finder book={book} />
           </>
         )}
-        {route === "faq" && <Questions />}
+        {route === "faq" && (
+          <>
+            <Questions />
+            <Journey />
+          </>
+        )}{" "}
+        {route === "clients" && <Journey />}
         {["clients", "contact"].includes(route) && (
           <section className="two">
             <div>
@@ -143,6 +152,12 @@ export default function App({ route }) {
                     improve. Your feedback goes privately to our team.
                   </p>
                   <a href="/faq/">Read FAQs →</a>
+                  <img
+                    className="guestPhoto"
+                    loading="lazy"
+                    src="/images/b2.webp"
+                    alt="Illustrative wellness lounge"
+                  />
                 </>
               ) : (
                 branches.map((x) => (
@@ -177,12 +192,7 @@ export default function App({ route }) {
           </section>
         )}
       </main>
-      <footer>
-        {logo}
-        <div className="links">{links}</div>
-        {visit}
-        <p>© Sparsh · Images are illustrative. Facilities vary by centre.</p>
-      </footer>
+      <Footer logo={logo} links={links} visit={visit} />
       <dialog
         ref={dialog}
         aria-label="Request appointment"
