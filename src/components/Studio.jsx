@@ -29,7 +29,17 @@ export function Navigation({ links, open, toggle }) {
     };
   }, []);
   return (
-    <nav ref={nav} className={open ? "open" : ""} aria-label="Main">
+    <nav
+      onClick={(e) => {
+        if (e.target.closest("a")) {
+          toggle(false);
+          show(false);
+        }
+      }}
+      ref={nav}
+      className={open ? "open" : ""}
+      aria-label="Main"
+    >
       {links.slice(0, 2)}
       <div className="locator">
         {links[2]}
@@ -43,7 +53,7 @@ export function Navigation({ links, open, toggle }) {
         {expanded && (
           <div className="dropdown">
             {branches.map((b) => (
-              <a href={"/" + b.id + "/"} key={b.id}>
+              <a href={"/#" + b.id} key={b.id}>
                 <img alt="" src={b.image} />
                 {b.area}
                 <ArrowRight size={16} />
@@ -80,7 +90,7 @@ export function Cover({ route, b }) {
         <a href="/">Home</a> /{" "}
         {b && (
           <>
-            <a href="/branches/">Branches</a> /{" "}
+            <a href="/#branches">Branches</a> /{" "}
           </>
         )}
         {pages[route]}
@@ -123,7 +133,7 @@ export function Journey() {
             <Icon size={32} strokeWidth={1.25} />
             <h3>{title}</h3>
             <p>{copy}</p>
-            <a href={"/" + path + "/"}>{label} ↗</a>
+            <a href={"/#" + path}>{label} ↗</a>
           </article>
         ))}
       </div>
@@ -142,17 +152,19 @@ export function Story() {
         <img loading="lazy" src="/images/oil.webp" alt="Warm massage oil" />
       </div>
       <div>
-        <div className="tag">The Sparsh experience</div>
+        <div className="tag">About Sparsh</div>
         <h2>
           A quieter hour <i>in the city.</i>
         </h2>
         <p>
-          Start with a simple choice. Do you prefer a long, smooth glide or the
-          richer feel of cream? Choose a texture, let your therapist know where
-          to focus, and take the next hour at your own pace.
+          Our four men’s massage centres serve Mumbai, Navi Mumbai and Dombivli.
+          Each team handles its own appointments. Do you prefer a long, smooth
+          glide or the richer feel of cream? Choose a texture, let your
+          therapist know where to focus, and take the next hour at your own
+          pace.
         </p>
-        <a className="storyLink" href="/about/">
-          Our approach <ArrowRight size={18} />
+        <a className="storyLink" href="#treatments">
+          Explore treatments <ArrowRight size={18} />
         </a>
       </div>
     </section>

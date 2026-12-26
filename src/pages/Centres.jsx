@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { branches } from "../data/catalog.js";
-export function Centres({ maps = false }) {
+export function Centres({ maps = false, inline = false, book }) {
   const [city, set] = useState("All");
   return (
     <section id="centres">
@@ -8,7 +8,7 @@ export function Centres({ maps = false }) {
       <h2>
         Choose your <i>centre</i>
       </h2>
-      {maps && (
+      {maps && !inline && (
         <div className="links">
           {["All", ...new Set(branches.map((b) => b.city))].map((c) => (
             <button key={c} aria-pressed={c === city} onClick={() => set(c)}>
@@ -21,8 +21,12 @@ export function Centres({ maps = false }) {
         {branches
           .filter((b) => city === "All" || b.city === city)
           .map((b) => (
-            <article className={maps ? "mapped" : "place"} key={b.id}>
-              <a href={"/" + b.id + "/"}>
+            <article
+              id={inline ? b.id : undefined}
+              className={maps ? "mapped" : "place"}
+              key={b.id}
+            >
+              <a href={inline ? "#" + b.id : "/#" + b.id}>
                 <div className="frame">
                   <img
                     loading="lazy"
@@ -38,6 +42,18 @@ export function Centres({ maps = false }) {
               <p>
                 <a href={"tel:+91" + b.phone}>+91 {b.phone}</a>
               </p>
+              {inline && (
+                <>
+                  <p>
+                    {b.menu
+                      ? "60 minutes from ₹999 · Male therapists only · Shower available"
+                      : "Ask the centre for its current menu, prices and session lengths."}
+                  </p>
+                  <button className="btn" onClick={() => book(b.id)}>
+                    Book {b.area} →
+                  </button>
+                </>
+              )}
               {maps && <AreaMap b={b} />}
             </article>
           ))}

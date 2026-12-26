@@ -134,7 +134,12 @@ export default function Request({
       <input hidden name="website" autoComplete="off" />
       <small>
         We use your details to handle this request.{" "}
-        <a href="/privacy/">Privacy</a>
+        <a
+          href="/#privacy"
+          onClick={(e) => e.currentTarget.closest("dialog")?.close()}
+        >
+          Privacy
+        </a>
       </small>
       <button className="btn" disabled={status === "Sending…"}>
         Send by email →

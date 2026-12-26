@@ -290,3 +290,53 @@ footer:before {
     }
   }
 }
+.home #branches .mapped {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  height: 100%;
+  min-width: 0;
+}
+.home .mapped > .btn {
+  align-self: flex-start;
+  margin-bottom: 24px;
+}
+.home .mapped > div:last-child {
+  margin-top: auto;
+}
+.home .mapped:target h3 {
+  color: #845521;
+}
+.home .contact,
+.home #about .sand {
+  background: #f3eee3;
+}
+.home .privacy section {
+  padding-block: 54px;
+}
+.home .privacy h2 {
+  font-size: clamp(32px, 4vw, 54px);
+}
+.home .story {
+  padding-bottom: 7vw;
+}
+.home .gallery {
+  width: 100%;
+}
+.home .mapped iframe {
+  display: block;
+}
+html {
+  scroll-padding-top: 88px;
+}
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 72px;
+  }
+  .home #branches .two {
+    gap: 54px;
+  }
+}
+.home .mapped.waiting {
+  transform: none;
+}

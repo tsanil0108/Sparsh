@@ -87,7 +87,7 @@ export default function Hero({ book }) {
           >
             Book appointment <ArrowRight size={17} />
           </button>
-          <a className="outline" href="#centres">
+          <a className="outline" href="#branches">
             <MapPin size={17} />
             Find a centre
           </a>
@@ -99,7 +99,7 @@ export default function Hero({ book }) {
           <b style={{ width: ((i + 1) * 100) / 3 + "%" }} />
         </span>
         03
-        <a href="#centres" className="discover">
+        <a href="#branches" className="discover">
           <ArrowDown size={16} /> Scroll to explore
         </a>
         <button

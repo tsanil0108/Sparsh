@@ -52,7 +52,7 @@ export function Menu({ book }) {
             </div>
           ))}
           <p>
-            Visiting another centre? <a href="/contact/">Ask for local rates</a>
+            Visiting another centre? <a href="/#contact">Ask for local rates</a>
           </p>
         </div>
       </div>

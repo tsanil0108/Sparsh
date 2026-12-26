@@ -26,7 +26,7 @@ export default function Footer({ logo, links, visit }) {
         <div>
           <strong>Plan a visit</strong>
           {links.slice(5)}
-          <a href="/branches/">
+          <a href="/#branches">
             Area maps <ArrowUpRight size={14} />
           </a>
         </div>

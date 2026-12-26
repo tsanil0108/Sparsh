@@ -12,13 +12,31 @@ export default function App({ route }) {
   const [open, toggle] = useState(false),
     [config, set] = useState({});
   const dialog = useRef();
+  const [active, setActive] = useState(route);
+  React.useEffect(() => {
+    if (route) return;
+    const blocks = Array.from(document.querySelectorAll("[data-section]"));
+    function track() {
+      const current = blocks
+        .filter((el) => el.getBoundingClientRect().top <= innerHeight * 0.32)
+        .at(-1);
+      setActive(current?.dataset.section || "");
+    }
+    track();
+    window.addEventListener("scroll", track, { passive: true });
+    window.addEventListener("resize", track);
+    return () => {
+      window.removeEventListener("scroll", track);
+      window.removeEventListener("resize", track);
+    };
+  }, [route]);
   function book(initial = b?.id || "", choice = "help", addon = null) {
     toggle(false);
     set({ initial, choice, addon });
     dialog.current.showModal();
   }
   const logo = (
-    <a className="brand" href="/">
+    <a className="brand" href="/#top" onClick={() => toggle(false)}>
       <img src="/logo.svg" alt="" />
       Sparsh
     </a>
@@ -28,8 +46,8 @@ export default function App({ route }) {
     .map(([path, title]) => (
       <a
         key={path}
-        aria-current={route === path ? "page" : undefined}
-        href={path ? "/" + path + "/" : "/"}
+        aria-current={active === path ? "page" : undefined}
+        href={"/#" + (path || "top")}
       >
         {title}
       </a>
@@ -59,11 +77,17 @@ export default function App({ route }) {
         {!route ? (
           <>
             <Hero book={book} />
-            <Story />
-            <Centres />
-            <Menu book={book} />
-            <Finder book={book} />
-            <Questions />
+            <div id="about" data-section="about">
+              <Story />
+              <Gallery />
+            </div>
+            <div id="branches" data-section="branches">
+              <Centres maps inline book={book} />
+            </div>
+            <div id="treatments" data-section="treatments">
+              <Menu book={book} />
+              <Finder book={book} />
+            </div>
           </>
         ) : (
           <Cover route={route} b={b} />
@@ -130,66 +154,83 @@ export default function App({ route }) {
         )}
         {route === "faq" && (
           <>
-            <Questions />
             <Journey />
           </>
         )}{" "}
-        {route === "clients" && <Journey />}
-        {["clients", "contact"].includes(route) && (
-          <section className="two">
-            <div>
-              {route === "clients" ? (
-                <>
-                  <h2>
-                    Your first <i>visit</i>
-                  </h2>
-                  <p>
-                    Choose your centre and request a time. Wait for a reply
-                    confirming the total and location before you travel.
-                  </p>
-                  <p>
-                    Already visited? Tell us what worked and what we could
-                    improve. Your feedback goes privately to our team.
-                  </p>
-                  <a href="/faq/">Read FAQs →</a>
-                  <img
-                    className="guestPhoto"
-                    loading="lazy"
-                    src="/images/b2.webp"
-                    alt="Illustrative wellness lounge"
-                  />
-                </>
+        {["clients", "faq", "contact"]
+          .filter((part) => !route || route === part)
+          .map((part) => (
+            <div className={part} key={part} id={part} data-section={part}>
+              {part === "clients" && <Journey />}
+              {part === "faq" ? (
+                <Questions />
               ) : (
-                branches.map((x) => (
-                  <article key={x.id}>
-                    <h3>
-                      <a href={"/" + x.id + "/"}>{x.area} ↗</a>
-                    </h3>
-                    <div className="links">
-                      <a href={"tel:+91" + x.phone}>{x.phone}</a>
-                      <a href={"https://wa.me/91" + x.phone}>WhatsApp</a>
-                    </div>
-                  </article>
-                ))
+                <section className="two">
+                  <div>
+                    {part === "clients" ? (
+                      <>
+                        <h2>
+                          Your first <i>visit</i>
+                        </h2>
+                        <p>
+                          Choose your centre and request a time. Wait for a
+                          reply confirming the total and location before you
+                          travel.
+                        </p>
+                        <p>
+                          Already visited? Tell us what worked and what we could
+                          improve. Your feedback goes privately to our team.
+                        </p>
+                        <a href="/#faq">Read FAQs →</a>
+                        <img
+                          className="guestPhoto"
+                          loading="lazy"
+                          src="/images/b2.webp"
+                          alt="Illustrative wellness lounge"
+                        />
+                      </>
+                    ) : (
+                      <>
+                        <h2>
+                          Contact <i>us</i>
+                        </h2>
+                        {branches.map((x) => (
+                          <article key={x.id}>
+                            <h3>
+                              <a href={"/#" + x.id}>{x.area} ↗</a>
+                            </h3>
+                            <div className="links">
+                              <a href={"tel:+91" + x.phone}>{x.phone}</a>
+                              <a href={"https://wa.me/91" + x.phone}>
+                                WhatsApp
+                              </a>
+                            </div>
+                          </article>
+                        ))}
+                      </>
+                    )}
+                  </div>
+                  <Request kind={part === "clients" ? "feedback" : "contact"} />
+                </section>
               )}
             </div>
-            <Request kind={route === "clients" ? "feedback" : "contact"} />
-          </section>
-        )}
-        {route === "privacy" && (
-          <section>
-            <h2>How we use your details</h2>
-            <p>
-              Forms send your name, mobile number and request to our team via
-              Resend email for replies and appointment coordination. Please
-              avoid sensitive medical information. To request correction or
-              deletion, contact your centre.
-            </p>
-            <p>
-              Embedded maps connect to Google. WhatsApp links open a separate
-              service. Their privacy policies apply.
-            </p>
-          </section>
+          ))}
+        {(!route || route === "privacy") && (
+          <div id="privacy" className="privacy" data-section="privacy">
+            <section>
+              <h2>How we use your details</h2>
+              <p>
+                Forms send your name, mobile number and request to our team via
+                Resend email for replies and appointment coordination. Please
+                avoid sensitive medical information. To request correction or
+                deletion, contact your centre.
+              </p>
+              <p>
+                Embedded maps connect to Google. WhatsApp links open a separate
+                service. Their privacy policies apply.
+              </p>
+            </section>
+          </div>
         )}
       </main>
       <Footer logo={logo} links={links} visit={visit} />
@@ -208,7 +249,7 @@ export default function App({ route }) {
         {config.choice && <Request {...config} />}
       </dialog>
       <div className="dock">
-        <a href={b ? "tel:+91" + b.phone : "/contact/"}>
+        <a href={b ? "tel:+91" + b.phone : "/#contact"}>
           {b ? "Call centre" : "Call / WhatsApp"}
         </a>
         {visit}
