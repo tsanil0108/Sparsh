@@ -79,7 +79,7 @@ nav [aria-current] {
   font-size: clamp(46px, 7vw, 100px);
 }
 .hero {
-  min-height: max(720px, 100svh);
+  min-height: clamp(720px, 100svh, max(820px, 78vw));
   background: #0a2b20;
 }
 .back {
@@ -298,16 +298,38 @@ section {
 .dark .links {
   margin-bottom: 32px;
 }
-section:has(details) {
-  display: grid;
-  grid-template-columns: 0.75fr 1fr;
-  column-gap: 8%;
+#faq section > details p {
+  max-width: 72ch;
 }
-section:has(details) h2 {
-  grid-row: 1/9;
+.home #branches .two:not(:has(.mapPanel[open])) {
+  align-items: stretch;
 }
-details {
-  grid-column: 2;
+.home #branches .mapped .address {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.home #branches .address .actionsRow {
+  margin-top: auto;
+}
+@media (min-width: 721px) and (max-aspect-ratio: 6/5) {
+  .hero .back {
+    object-position: 72% center;
+  }
+}
+@media (min-width: 721px) and (max-width: 940px) {
+  #centres .actionsRow .btn {
+    padding: 12px 16px;
+  }
+  #centres .actionsRow {
+    gap: 10px;
+  }
+  .clients form, .contact form {
+    padding: 20px;
+  }
+  .clients form .pair, .contact form .pair {
+    grid-template-columns: 1fr;
+  }
 }
 summary {
   list-style: none;
@@ -420,7 +442,7 @@ footer {
     padding: 10px 14px;
   }
   .hero {
-    min-height: max(710px, 100svh);
+    min-height: clamp(710px, 100svh, 940px);
     padding-bottom: 126px;
   }
   .hero h1 {
@@ -459,8 +481,7 @@ footer {
     width: 39px;
     height: 39px;
   }
-  .rituals,
-  section:has(details) {
+  .rituals {
     display: block;
   }
   .feature img {
