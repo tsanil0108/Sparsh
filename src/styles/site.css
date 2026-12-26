@@ -57,13 +57,16 @@ nav {
   gap: 2vw;
 }
 a:hover,
-button:hover,
-[aria-current],
-.links a,
-p a,
-article button {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+button:hover {
+  opacity: 0.86;
+}
+p a {
+  font-weight: 700;
+}
+.tag::before,
+.tag::after {
+  content: none;
+  display: none;
 }
 .btn,
 .outline {

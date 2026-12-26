@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { build } from "esbuild";
 import fs from "node:fs";
 import React from "react";
@@ -11,12 +12,14 @@ const origin =
 const base = origin ? new URL(origin).origin : "";
 fs.rmSync("dist", { recursive: true, force: true });
 fs.cpSync("public", "dist", { recursive: true });
-fs.writeFileSync(
-  "dist/site.css",
-  ["site", "editorial", "studio"]
-    .map((name) => fs.readFileSync("src/styles/" + name + ".css", "utf8"))
-    .join("\n"),
-);
+const styles = ["site", "editorial", "studio"]
+  .map((name) => fs.readFileSync("src/styles/" + name + ".css", "utf8"))
+  .join("\n");
+const cssFile =
+  "site-" +
+  createHash("sha256").update(styles).digest("hex").slice(0, 12) +
+  ".css";
+fs.writeFileSync("dist/" + cssFile, styles);
 await build({
   entryPoints: ["src/main.jsx"],
   bundle: true,
@@ -75,7 +78,7 @@ for (const [route, label] of Object.entries(pages)) {
       ? { telephone: "+91" + branch.phone, areaServed: branch.area }
       : {}),
   };
-  const html = `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${desc}"><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/site.css"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">${base ? '<link rel="canonical" href="' + url + '"><meta property="og:url" content="' + url + '"><meta property="og:image" content="' + base + (branch?.image || "/images/hero.webp") + '">' : ""}<script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><div id="root" data-route="${route}">${renderToString(React.createElement(App, { route }))}</div><script defer src="/app.js"></script></body></html>`;
+  const html = `<!doctype html><html lang="en-IN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${desc}"><link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/${cssFile}"><meta property="og:title" content="${title}"><meta property="og:description" content="${desc}"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">${base ? '<link rel="canonical" href="' + url + '"><meta property="og:url" content="' + url + '"><meta property="og:image" content="' + base + (branch?.image || "/images/hero.webp") + '">' : ""}<script type="application/ld+json">${JSON.stringify(schema)}</script></head><body><div id="root" data-route="${route}">${renderToString(React.createElement(App, { route }))}</div><script defer src="/app.js"></script></body></html>`;
   fs.mkdirSync("dist/" + route, { recursive: true });
   fs.writeFileSync("dist/" + route + "/index.html", html);
 }
